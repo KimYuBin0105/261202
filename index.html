@@ -16,8 +16,6 @@
       --primary-light: #eff6ff;
       --danger: #dc2626;
       --danger-bg: #fef2f2;
-      --warn: #d97706;
-      --warn-bg: #fffbeb;
       --ok: #059669;
       --ok-bg: #ecfdf5;
     }
@@ -32,19 +30,18 @@
     }
 
     .disclaimer-bar {
-      background: #1e293b;
+      background: #0f172a;
       color: #f8fafc;
       text-align: center;
       padding: 8px 16px;
       font-size: 0.85rem;
       font-weight: 600;
-      letter-spacing: 0.01em;
     }
 
     header {
       background: var(--card);
       border-bottom: 1px solid var(--border);
-      padding: 18px 24px;
+      padding: 16px 24px;
     }
     header h1 {
       margin: 0 0 4px 0;
@@ -53,21 +50,20 @@
     }
     header p {
       margin: 0;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--muted);
     }
 
     .container {
-      max-width: 1280px;
-      margin: 20px auto;
-      padding: 0 16px 40px;
+      max-width: 1320px;
+      margin: 18px auto;
+      padding: 0 16px 36px;
       display: grid;
-      grid-template-columns: 360px 1fr;
-      gap: 20px;
+      grid-template-columns: 350px 1fr;
+      gap: 18px;
       align-items: start;
     }
-
-    @media (max-width: 960px) {
+    @media (max-width: 980px) {
       .container { grid-template-columns: 1fr; }
     }
 
@@ -75,14 +71,14 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 18px;
+      padding: 16px;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
     }
 
     .card-title {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
-      margin: 0 0 14px 0;
+      margin: 0 0 12px 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -97,19 +93,12 @@
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s;
     }
     .btn:hover { background: #e2e8f0; }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    .btn-primary:hover { background: #1d4ed8; }
 
     .control-group {
-      margin-bottom: 14px;
-      padding-bottom: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
       border-bottom: 1px dashed var(--border);
     }
     .control-group:last-child {
@@ -120,18 +109,18 @@
     .control-label {
       display: flex;
       justify-content: space-between;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
     .control-value {
       color: var(--primary);
       font-variant-numeric: tabular-nums;
     }
     .control-hint {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: var(--muted);
-      margin-top: 3px;
+      margin-top: 2px;
     }
     input[type="range"] {
       width: 100%;
@@ -149,7 +138,7 @@
       padding: 6px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
       background: #f8fafc;
@@ -160,179 +149,145 @@
       color: var(--primary);
     }
 
-    .right-col {
+    /* Tabs */
+    .tabs-nav {
       display: flex;
-      flex-direction: column;
-      gap: 20px;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
     }
+    .tab-btn {
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
 
-    .top-summary {
-      display: grid;
-      grid-template-columns: 240px 1fr;
-      gap: 18px;
-    }
-    @media (max-width: 700px) {
-      .top-summary { grid-template-columns: 1fr; }
-    }
-
-    .pad-preview-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+    /* Concept Diagram */
+    .diagram-wrap {
       background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 16px;
+      padding: 12px;
+      overflow-x: auto;
     }
-    .diaper-pad {
-      width: 120px;
-      height: 120px;
-      border-radius: 18px;
-      border: 4px solid #cbd5e1;
-      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.12);
-      transition: background-color 0.2s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: rgba(15, 23, 42, 0.75);
-      text-align: center;
-      padding: 8px;
-    }
-    .color-scale {
-      width: 100%;
-      height: 10px;
-      border-radius: 999px;
-      margin-top: 12px;
-      background: linear-gradient(90deg, #fff9db 0%, #fbcfe8 45%, #db2777 80%, #831843 100%);
-      border: 1px solid var(--border);
-    }
-    .scale-labels {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.72rem;
+    .diagram-note {
+      font-size: 0.76rem;
       color: var(--muted);
-      margin-top: 4px;
+      text-align: center;
+      margin-top: 6px;
     }
 
-    .result-panel {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .status-badge {
-      padding: 12px 16px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 1.05rem;
-      border: 1px solid transparent;
-    }
-    .status-pos { background: var(--danger-bg); color: var(--danger); border-color: #fecaca; }
-    .status-border { background: var(--warn-bg); color: var(--warn); border-color: #fde68a; }
-    .status-neg { background: var(--ok-bg); color: var(--ok); border-color: #a7f3d0; }
-
-    .fn-alert {
-      background: #fff1f2;
-      border: 1px solid #fda4af;
-      color: #9f1239;
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      display: none;
-    }
-    .fn-alert.visible { display: block; }
-
-    .metrics-grid {
+    .summary-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
+      margin-top: 14px;
     }
-    @media (max-width: 600px) {
-      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 720px) {
+      .summary-row { grid-template-columns: repeat(2, 1fr); }
     }
     .metric-box {
       background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 8px 10px;
+      padding: 10px;
     }
     .metric-label { font-size: 0.74rem; color: var(--muted); }
-    .metric-val { font-size: 0.98rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .metric-val { font-size: 1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 
-    .charts-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
+    .status-badge {
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      border: 1px solid transparent;
     }
-    @media (max-width: 900px) {
-      .charts-grid { grid-template-columns: 1fr; }
-    }
+    .status-pos { background: var(--danger-bg); color: var(--danger); border-color: #fecaca; }
+    .status-neg { background: #fffbeb; color: #b45309; border-color: #fde68a; }
 
-    .canvas-wrap {
+    .chart-box {
       position: relative;
+      height: 340px;
       width: 100%;
-      height: 280px;
-    }
-    #heatmapCanvas {
-      width: 100%;
-      height: 250px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      display: block;
-    }
-    .heatmap-legend {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.76rem;
-      color: var(--muted);
-      margin-top: 6px;
-    }
-    .legend-dots { display: flex; gap: 12px; }
-    .dot {
-      display: inline-block;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      margin-right: 4px;
     }
 
-    .strategy-list {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-    @media (max-width: 800px) {
-      .strategy-list { grid-template-columns: 1fr; }
-    }
-    .strategy-item {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-      font-size: 0.84rem;
-    }
-    .strategy-item h4 {
-      margin: 0 0 6px 0;
-      font-size: 0.88rem;
-      color: #0f172a;
-    }
-    .toggle-row {
+    .select-row {
       display: flex;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
+      gap: 10px;
+      margin-bottom: 12px;
       font-size: 0.86rem;
       font-weight: 600;
     }
+    select {
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.86rem;
+      background: #fff;
+    }
+
+    #heatmapCanvas {
+      width: 100%;
+      max-width: 680px;
+      height: 340px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+    }
+    .heatmap-legend {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+    .dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .strategy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 720px) {
+      .strategy-grid { grid-template-columns: 1fr; }
+    }
+    .strategy-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 0.86rem;
+    }
+    .strategy-card h4 { margin: 0 0 6px 0; color: #0f172a; }
 
     footer {
       text-align: center;
-      padding: 16px;
+      padding: 14px;
       font-size: 0.82rem;
       color: var(--muted);
       border-top: 1px solid var(--border);
@@ -354,7 +309,7 @@
     <!-- Left: Parameter Controls -->
     <section class="card">
       <div class="card-title">
-        <span>실험 파라미터 설정</span>
+        <span>파라미터 설정</span>
         <button id="resetBtn" class="btn">기본값 초기화</button>
       </div>
 
@@ -364,7 +319,7 @@
           <span class="control-value" id="val-tb">2.0 시간</span>
         </div>
         <input type="range" id="param-tb" min="0.5" max="6" step="0.1" value="2" />
-        <div class="control-hint">세균이 질산염을 아질산염으로 환원하는 시간 (τ = 2시간)</div>
+        <div class="control-hint">생성 시정수 τ = 2시간</div>
       </div>
 
       <div class="control-group">
@@ -373,7 +328,6 @@
           <span class="control-value" id="val-cmax">60 µM</span>
         </div>
         <input type="range" id="param-cmax" min="0" max="100" step="1" value="60" />
-        <div class="control-hint">감염 시 방광 내 도달 가능한 최대 아질산염 농도</div>
       </div>
 
       <div class="control-group">
@@ -382,262 +336,287 @@
           <span class="control-value" id="val-n">1 회 (30 mL)</span>
         </div>
         <input type="range" id="param-n" min="1" max="3" step="1" value="1" />
-        <div class="control-hint">1회 30 mL 가정, 첫 배뇨만 아질산염 포함(이후 0 µM 희석)</div>
+        <div class="control-hint">1회 30 mL 가정, 첫 배뇨만 아질산염 포함</div>
       </div>
 
       <div class="control-group">
         <div class="control-label">
-          <span>비타민 C 농도 (VitC)</span>
+          <span>비타민 C (VitC)</span>
           <span class="control-value" id="val-vitc">0 mg/dL</span>
         </div>
         <input type="range" id="param-vitc" min="0" max="200" step="5" value="0" />
-        <div class="control-hint">환원제 간섭 (α = 0.63 µM/(mg/dL) 기준 유효 농도 감소)</div>
+        <div class="control-hint">간섭 계수 α = 0.63 µM/(mg/dL)</div>
       </div>
 
       <div class="control-group">
         <div class="control-label">
-          <span>기저귀 온도 (T)</span>
+          <span>온도 (T)</span>
           <span class="control-value" id="val-temp">37 °C</span>
         </div>
         <div class="radio-group" id="temp-group">
-          <div class="radio-btn" data-temp="25">25 °C (실온)</div>
-          <div class="radio-btn active" data-temp="37">37 °C (체온)</div>
+          <div class="radio-btn" data-temp="25">25 °C</div>
+          <div class="radio-btn active" data-temp="37">37 °C</div>
         </div>
       </div>
 
       <div class="control-group">
         <div class="control-label">
-          <span>배뇨 후 경과 시간 (t, 로그 스케일)</span>
+          <span>경과 시간 (t, 로그 스케일)</span>
           <span class="control-value" id="val-time">5분 0초</span>
         </div>
-        <input type="range" id="param-time" min="1" max="3.33445" step="0.01" value="2.47712" />
-        <div class="control-hint">10초 ~ 6시간 (기본 5분 = 300초)</div>
+        <input type="range" id="param-time" min="1" max="4.33445" step="0.01" value="2.47712" />
+        <div class="control-hint">10초 ~ 6시간 (기본 5분)</div>
       </div>
 
       <div class="control-group">
         <div class="control-label">
           <span>소변 자체 색 (노란 정도)</span>
-          <span class="control-value" id="val-urine">0.20</span>
+          <span class="control-value" id="val-yellow">0.20</span>
         </div>
-        <input type="range" id="param-urine" min="0" max="1" step="0.05" value="0.2" />
-        <div class="control-hint">탈수·농축뇨일수록 바탕색이 짙어져 판독 대조도 저하</div>
+        <input type="range" id="param-yellow" min="0" max="1" step="0.05" value="0.2" />
       </div>
     </section>
 
-    <!-- Right: Results & Visualizations -->
-    <div class="right-col">
-      <!-- Top Summary: Pad Preview + Result -->
-      <section class="card top-summary">
-        <div class="pad-preview-box">
-          <div class="diaper-pad" id="diaperPad">비색 패드</div>
-          <div class="color-scale"></div>
-          <div class="scale-labels">
-            <span>음성</span>
-            <span>경계</span>
-            <span>양성</span>
+    <!-- Right: 5 Tabs -->
+    <section>
+      <div class="tabs-nav">
+        <button class="tab-btn active" data-tab="tab1">1. 센서 시뮬레이터</button>
+        <button class="tab-btn" data-tab="tab2">2. Parameter 영향 분석</button>
+        <button class="tab-btn" data-tab="tab3">3. 판독 가능 시간</button>
+        <button class="tab-btn" data-tab="tab4">4. 위음성 지도</button>
+        <button class="tab-btn" data-tab="tab5">5. 판독·보정 전략</button>
+      </div>
+
+      <!-- TAB 1: 센서 시뮬레이터 & 실시간 개념도 -->
+      <div id="tab1" class="tab-pane active card">
+        <div class="card-title">센서 모습 (실시간 개념도)</div>
+        <div class="diagram-wrap">
+          <svg viewBox="0 0 860 360" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="min-width:680px; display:block;">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+              </marker>
+            </defs>
+
+            <!-- ① 기저귀 앞면 -->
+            <text x="115" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">① 기저귀 앞면</text>
+            <path d="M 45 40 Q 115 55 185 40 L 205 140 Q 180 200 145 210 L 85 210 Q 50 200 25 140 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+            <rect x="75" y="105" width="80" height="58" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" />
+            <text x="115" y="120" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">외부 검사 영역</text>
+            <rect id="svg-diaper-react" x="85" y="128" width="24" height="24" rx="4" fill="#fbcfe8" stroke="#64748b" />
+            <rect id="svg-diaper-ref" x="121" y="128" width="24" height="24" rx="4" fill="#fef9c3" stroke="#64748b" />
+
+            <!-- 점선 연결선 -->
+            <line x1="155" y1="105" x2="265" y2="55" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3" />
+            <line x1="155" y1="163" x2="265" y2="205" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3" />
+
+            <!-- ② 검사 영역 확대 -->
+            <text x="385" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">② 검사 영역 확대</text>
+            <rect x="265" y="45" width="240" height="170" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+            <rect id="svg-zoom-react" x="290" y="70" width="80" height="80" rx="8" fill="#fbcfe8" stroke="#475569" stroke-width="1.5" />
+            <text x="330" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">반응 패드</text>
+            <text x="330" y="183" text-anchor="middle" font-size="9.5" fill="#64748b">(Griess 시약→분홍/적자색)</text>
+
+            <rect id="svg-zoom-ref" x="400" y="70" width="80" height="80" rx="8" fill="#fef9c3" stroke="#475569" stroke-width="1.5" />
+            <text x="440" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">기준 패드</text>
+            <text x="440" y="183" text-anchor="middle" font-size="9.5" fill="#64748b">(시약 없음→소변 색)</text>
+
+            <!-- 촬영 화살표 -->
+            <line x1="515" y1="130" x2="575" y2="130" stroke="#475569" stroke-width="2" marker-end="url(#arrow)" />
+            <text x="545" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">촬영</text>
+
+            <!-- ③ 스마트폰 촬영·판독 -->
+            <text x="710" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">③ 스마트폰 촬영·판독</text>
+            <rect x="595" y="36" width="230" height="205" rx="18" fill="#1e293b" />
+            <rect x="605" y="48" width="210" height="181" rx="10" fill="#ffffff" />
+            <text x="710" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">비색 판독 앱 (참고용)</text>
+            <rect id="svg-phone-react" x="645" y="78" width="48" height="36" rx="5" fill="#fbcfe8" stroke="#94a3b8" />
+            <rect id="svg-phone-ref" x="727" y="78" width="48" height="36" rx="5" fill="#fef9c3" stroke="#94a3b8" />
+            <text x="669" y="126" text-anchor="middle" font-size="9" fill="#64748b">반응</text>
+            <text x="751" y="126" text-anchor="middle" font-size="9" fill="#64748b">기준</text>
+
+            <text id="svg-phone-abs" x="710" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">흡광도 A_corr: 0.000</text>
+            <text id="svg-phone-conc" x="710" y="165" text-anchor="middle" font-size="11" font-weight="700" fill="#2563eb">추정 농도: 0.0 µM</text>
+            <rect id="svg-phone-badge-bg" x="620" y="178" width="180" height="38" rx="6" fill="#fef2f2" stroke="#fecaca" />
+            <text id="svg-phone-badge-txt" x="710" y="195" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">양성 (감염 의심)</text>
+            <text id="svg-phone-sub-txt" x="710" y="209" text-anchor="middle" font-size="9.5" fill="#dc2626">병원 방문 권장</text>
+
+            <!-- ④ 단면: 소변 이동 경로 -->
+            <text x="20" y="258" font-size="12.5" font-weight="700" fill="#0f172a">④ 단면: 소변 이동 경로</text>
+            <rect x="20" y="270" width="140" height="44" rx="6" fill="#e0f2fe" stroke="#7dd3fc" />
+            <text x="90" y="296" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">피부 쪽 표면층</text>
+            <line x1="165" y1="292" x2="195" y2="292" stroke="#475569" stroke-width="2" marker-end="url(#arrow)" />
+
+            <rect x="200" y="270" width="160" height="44" rx="6" fill="#dbeafe" stroke="#93c5fd" />
+            <text x="280" y="296" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">흡수층 (여러 겹)</text>
+            <line x1="365" y1="292" x2="395" y2="292" stroke="#475569" stroke-width="2" marker-end="url(#arrow)" />
+
+            <rect x="400" y="270" width="140" height="44" rx="6" fill="#ede9fe" stroke="#c4b5fd" />
+            <text x="470" y="296" text-anchor="middle" font-size="11" font-weight="700" fill="#5b21b6">이동 채널</text>
+            <line x1="545" y1="292" x2="575" y2="292" stroke="#475569" stroke-width="2" marker-end="url(#arrow)" />
+
+            <rect x="580" y="270" width="170" height="44" rx="6" fill="#fce7f3" stroke="#f9a8d4" />
+            <text x="665" y="296" text-anchor="middle" font-size="11" font-weight="700" fill="#9d174d">외부 검사 영역 (발색)</text>
+
+            <text id="svg-flow-status" x="20" y="342" font-size="11.5" font-weight="600" fill="#334155">
+              현재 상태: 방광 체류 2.0시간 | 배뇨 1회(30 mL) | 경과 5분 0초
+            </text>
+          </svg>
+        </div>
+        <div class="diagram-note">※ 개념과 실시간 시뮬레이션 상태를 보여주기 위한 그림이며 실제 크기와 비율은 다를 수 있습니다</div>
+
+        <div class="summary-row">
+          <div class="metric-box">
+            <div class="metric-label">관측 흡광도 (A_obs)</div>
+            <div class="metric-val" id="m-aobs">0.000</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">보정 흡광도 (A_corr)</div>
+            <div class="metric-val" id="m-acorr">0.000</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">보정 전 유효 농도 (C_eff)</div>
+            <div class="metric-val" id="m-ceff">0.0 µM</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">보정 후 추정 농도</div>
+            <div class="metric-val" id="m-cest">0.0 µM</div>
           </div>
         </div>
 
-        <div class="result-panel">
-          <div>
-            <div class="toggle-row">
-              <input type="checkbox" id="bgCorrection" checked />
-              <label for="bgCorrection">소변 바탕색 보정(기준 패드 차감) 적용</label>
-            </div>
-            <div class="status-badge status-pos" id="statusBadge">
-              양성 (감염 의심, 병원 방문 권장)
-            </div>
-          </div>
+        <div class="status-badge status-pos" id="mainStatusBadge">
+          양성 (감염 의심, 병원 방문 권장)
+        </div>
+      </div>
 
-          <div class="fn-alert" id="fnAlert">
-            <strong>⚠️ 위음성(False Negative) 위험 감지:</strong>
-            <span id="fnReason"></span>
-          </div>
+      <!-- TAB 2: Parameter 영향 분석 -->
+      <div id="tab2" class="tab-pane card">
+        <div class="card-title">Parameter 영향 분석</div>
+        <div class="select-row">
+          <label for="sweepParam">가로축 Parameter 선택:</label>
+          <select id="sweepParam">
+            <option value="tb">방광 체류 시간 t_b (0.5 ~ 6시간)</option>
+            <option value="cMax">최대 생성 농도 C_max (0 ~ 100 µM)</option>
+            <option value="n">배뇨 횟수 n (1 ~ 3회)</option>
+            <option value="vitC">비타민 C (0 ~ 200 mg/dL)</option>
+            <option value="yellow">소변 자체 색 (0 ~ 1)</option>
+          </select>
+        </div>
+        <div class="chart-box">
+          <canvas id="paramChart"></canvas>
+        </div>
+      </div>
 
-          <div class="metrics-grid">
-            <div class="metric-box">
-              <div class="metric-label">생성 농도 (C)</div>
-              <div class="metric-val" id="m-cgen">0.0 µM</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-label">희석 후 (C_dil)</div>
-              <div class="metric-val" id="m-cdil">0.0 µM</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-label">유효 농도 (C_eff)</div>
-              <div class="metric-val" id="m-ceff">0.0 µM</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-label">유효 흡광도 (A)</div>
-              <div class="metric-val" id="m-abs">0.000</div>
-            </div>
+      <!-- TAB 3: 판독 가능 시간 -->
+      <div id="tab3" class="tab-pane card">
+        <div class="card-title">판독 가능 시간 (25°C vs 37°C, 최대 흡광도 90% 이상 구간 강조)</div>
+        <div class="chart-box">
+          <canvas id="timeChart"></canvas>
+        </div>
+      </div>
+
+      <!-- TAB 4: 위음성 지도 -->
+      <div id="tab4" class="tab-pane card">
+        <div class="card-title">위음성 지도 (방광 체류 시간 vs 비타민 C)</div>
+        <canvas id="heatmapCanvas" width="680" height="340"></canvas>
+        <div class="heatmap-legend">
+          <span><i class="dot" style="background:#db2777;"></i>양성 검출 (≥ 21.7 µM)</span>
+          <span><i class="dot" style="background:#f87171;"></i>위음성 구간 (&lt; 21.7 µM)</span>
+          <span><strong>+</strong> 현재 설정 위치</span>
+        </div>
+      </div>
+
+      <!-- TAB 5: 판독·보정 전략 -->
+      <div id="tab5" class="tab-pane card">
+        <div class="card-title">판독·보정 전략 시뮬레이션 가이드</div>
+        <div class="strategy-grid">
+          <div class="strategy-card">
+            <h4>1. 기준 패드 바탕 보정</h4>
+            소변 자체의 노란 색소는 청색광(B)을 흡수하여 육안 판독을 방해합니다. 시약이 없는 기준 패드의 녹색 채널(G_ref)과 반응 패드(G_react)의 비율로 <code>A_corr</code>를 계산하면 소변 색 영향을 최소화할 수 있습니다.
+          </div>
+          <div class="strategy-card">
+            <h4>2. 적정 판독 시간 창 (90% 이상 구간)</h4>
+            37°C에서는 발색이 빠르지만(약 1~2분) 장시간 경과 시 퇴색(k_fade)도 빠르게 진행됩니다. 탭 3의 음영 구간(최대 흡광도의 90% 이상) 내에서 촬영·판독하는 것이 가장 안정적입니다.
+          </div>
+          <div class="strategy-card">
+            <h4>3. 비타민 C 및 다회 배뇨 대응</h4>
+            비타민 C가 45 mg/dL 이상이면 50 µM 아질산염도 21.7 µM 미만으로 떨어져 위음성이 발생합니다. 또한 배뇨 횟수(n)가 늘면 희석되므로 첫 배뇨 직후 판독을 권장합니다.
+          </div>
+          <div class="strategy-card">
+            <h4>4. 현재 조건 요약</h4>
+            <div id="strategySummary">계산 중...</div>
           </div>
         </div>
-      </section>
-
-      <!-- Charts -->
-      <section class="charts-grid">
-        <div class="card">
-          <div class="card-title">경과 시간(t)에 따른 흡광도 변화</div>
-          <div class="canvas-wrap">
-            <canvas id="timeChart"></canvas>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">위음성 위험 히트맵 (방광 체류 시간 vs 비타민 C)</div>
-          <canvas id="heatmapCanvas" width="420" height="250"></canvas>
-          <div class="heatmap-legend">
-            <span>현재 설정: 십자(+) 표시</span>
-            <div class="legend-dots">
-              <span><i class="dot" style="background:#db2777;"></i>양성 검출</span>
-              <span><i class="dot" style="background:#f59e0b;"></i>경계</span>
-              <span><i class="dot" style="background:#ef4444;"></i>위음성 위험</span>
-              <span><i class="dot" style="background:#e2e8f0;"></i>음성</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Strategies -->
-      <section class="card">
-        <div class="card-title">판독·보정 전략 가이드</div>
-        <div class="strategy-list">
-          <div class="strategy-item">
-            <h4>1. 적정 판독 시간 창 (3~15분)</h4>
-            배뇨 직후(1분 미만)에는 발색 반응이 불충분하고, 수 시간 경과 시 아조(Azo) 염료 퇴색·확산으로 흡광도가 감소합니다. 배뇨 감지 후 3~15분 내 판독이 가장 정확합니다.
-          </div>
-          <div class="strategy-item">
-            <h4>2. 소변 바탕색 보정</h4>
-            농축뇨(노란색)는 바탕 흡광도를 높여 육안 판독을 방해합니다. 대조 패드(시약 미포함)의 흡광도를 차감하는 이중 파장/기준 패드 보정으로 위양성·혼동을 줄입니다.
-          </div>
-          <div class="strategy-item">
-            <h4>3. 비타민 C·다회 배뇨 대응</h4>
-            비타민 C 섭취 시 아질산염이 환원되어 위음성이 발생합니다. 또한 다회 배뇨 시 농도가 희석되므로, 첫 배뇨 포집 및 최소 2시간 이상 방광 체류 후 검사를 권장합니다.
-          </div>
-        </div>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
 
   <footer>
-    교육용 시뮬레이터이며 의료 진단에 사용할 수 없습니다. | 기저귀 부착형 아질산염(Griess 반응) 비색 센서 모델링
+    교육용 시뮬레이터이며 의료 진단에 사용할 수 없습니다.
   </footer>
 
   <script>
     // =========================================================
-    // 1. 계산 모델 (MODEL 객체로 분리)
+    // 1. 계산 모델 (MODEL 객체)
     // =========================================================
     const MODEL = {
-      TAU_HOURS: 2.0,
-      VOID_VOL_ML: 30.0,
-      ALPHA_VITC: 0.63, // µM / (mg/dL)
-      R_GAS: 8.314,     // J / (mol·K)
-      T_REF_K: 310.15,  // 37°C in Kelvin
-      A_MAX: 0.85,      // 최대 포화 흡광도
-      K_M: 45.0,        // 반포화 농도 (µM)
-      A_THRESHOLD_POS: 0.14,
-      A_THRESHOLD_BORDER: 0.08,
-      TRUE_UTI_CUTOFF: 15.0, // 실제 감염 의심 아질산염 기준 (µM)
+      TAU: 2.0,
+      ALPHA: 0.63,
+      R_GAS: 8.314,
+      C_CUTOFF: 21.7,
+      A_REF: 0.301,
+      EPS_B: 0.301 / 21.7,
 
-      // 1. 방광 내 생성 농도 (µM)
-      calcGenerated(cMax, tbHours) {
-        return cMax * (1 - Math.exp(-tbHours / this.TAU_HOURS));
-      },
+      calc(p) {
+        // 1. 생성
+        const cGen = p.cMax * (1 - Math.exp(-p.tb / this.TAU));
+        // 2. 희석 (1회 30 mL, 첫 배뇨만 C)
+        const cDil = cGen / p.n;
+        // 3. 비타민 C 간섭
+        const cEff = Math.max(cDil - this.ALPHA * p.vitC, 0);
 
-      // 2. 다회 배뇨 희석 농도 (µM)
-      calcDiluted(cGen, nVoids) {
-        const totalVol = nVoids * this.VOID_VOL_ML;
-        return (cGen * this.VOID_VOL_ML) / totalVol;
-      },
+        // 4. 발색 및 퇴색
+        const tK = p.tempC + 273.15;
+        const kDev = 0.02 * Math.exp(-(50000 / this.R_GAS) * (1 / tK - 1 / 298.15));
+        const kFade = 1.4e-5 * Math.exp(-(80000 / this.R_GAS) * (1 / tK - 1 / 298.15));
+        const dyeEff = cEff * (1 - Math.exp(-kDev * p.tSec)) * Math.exp(-kFade * p.tSec);
 
-      // 3. 비타민 C 간섭 후 유효 농도 (µM)
-      calcEffective(cDil, vitC) {
-        return Math.max(cDil - this.ALPHA_VITC * vitC, 0);
-      },
+        // 5. 흡광도 (선형 + 고농도 포화)
+        const aLin = this.EPS_B * dyeEff;
+        const aObs = aLin <= 0.5 ? aLin : 0.5 + 0.3 * Math.tanh((aLin - 0.5) / 0.3);
 
-      // 4. 온도 의존 반응 속도 상수 k(T) (s^-1)
-      calcRateDev(tempC) {
-        const tK = tempC + 273.15;
-        return 0.02 * Math.exp(-(50000 / this.R_GAS) * (1 / tK - 1 / this.T_REF_K));
-      },
+        // 6. RGB 및 기준 패드 보정
+        const rReact = Math.round(255 * Math.pow(10, -0.1 * aObs));
+        const gReact = Math.round(255 * Math.pow(10, -aObs));
+        const bReact = Math.round(255 * Math.pow(10, -0.4 * aObs) * (1 - 0.35 * p.yellow));
 
-      // 퇴색 속도 상수 k_fade(T) (s^-1)
-      calcRateFade(tempC) {
-        const tK = tempC + 273.15;
-        return 0.00011 * Math.exp(-(35000 / this.R_GAS) * (1 / tK - 1 / this.T_REF_K));
-      },
+        const rRef = 255;
+        const gRef = 255;
+        const bRef = Math.round(255 * (1 - 0.35 * p.yellow));
 
-      // 5. 경과 시간 t(초)에 따른 화학적 발색 흡광도 A_chem
-      calcAbsorbance(params) {
-        const cGen = this.calcGenerated(params.cMax, params.tb);
-        const cDil = this.calcDiluted(cGen, params.n);
-        const cEff = this.calcEffective(cDil, params.vitC);
+        const aCorr = Math.max(0, -Math.log10(Math.max(gReact, 1) / Math.max(gRef, 1)));
 
-        const kDev = this.calcRateDev(params.tempC);
-        const kFade = this.calcRateFade(params.tempC);
-
-        const fDev = 1 - Math.exp(-kDev * params.tSec);
-        const fFade = Math.exp(-kFade * params.tSec);
-
-        const aChem = this.A_MAX * (cEff / (cEff + this.K_M)) * fDev * fFade;
-        const aBg = 0.16 * params.urineColor;
-        const aObserved = aChem + aBg;
-        const aEvaluated = params.bgCorrection ? aChem : aObserved;
+        // 역산 추정 농도
+        let aLinEst = aCorr;
+        if (aCorr > 0.5) {
+          const u = Math.min((aCorr - 0.5) / 0.3, 0.9999);
+          aLinEst = 0.5 + 0.3 * Math.atanh(u);
+        }
+        const cEst = aLinEst / this.EPS_B;
+        const isPos = cEst >= this.C_CUTOFF;
 
         return {
-          cGen,
-          cDil,
-          cEff,
-          aChem,
-          aBg,
-          aObserved,
-          aEvaluated
+          cGen, cDil, cEff, dyeEff, aObs, aCorr, cEst, isPos,
+          rgbReact: `rgb(${rReact}, ${gReact}, ${bReact})`,
+          rgbRef: `rgb(${rRef}, ${gRef}, ${bRef})`
         };
-      },
-
-      // 판정 및 위음성 분석
-      evaluate(params, res) {
-        let status = "neg";
-        let label = "음성 (정상 범위 참고)";
-        if (res.aEvaluated >= this.A_THRESHOLD_POS) {
-          status = "pos";
-          label = "양성 (감염 의심, 병원 방문 권장)";
-        } else if (res.aEvaluated >= this.A_THRESHOLD_BORDER) {
-          status = "border";
-          label = "경계 (재확인 권장)";
-        }
-
-        // 위음성 판별: 실제 방광 내 생성 농도(cGen)는 유의미하나(>15 µM) 판정이 음성이거나 경계인 경우
-        const isFalseNegative = res.cGen >= this.TRUE_UTI_CUTOFF && status !== "pos";
-        const reasons = [];
-        if (isFalseNegative) {
-          if (params.vitC > 20) reasons.push(`비타민 C(${params.vitC} mg/dL) 환원 간섭`);
-          if (params.n > 1) reasons.push(`${params.n}회 배뇨로 인한 희석`);
-          if (params.tSec < 120) reasons.push("발색 시간 부족(2분 미만)");
-          if (params.tSec > 7200) reasons.push("장시간 경과로 인한 염료 퇴색");
-          if (params.tb < 1.5) reasons.push("짧은 방광 체류 시간");
-          if (reasons.length === 0) reasons.push("유효 아질산염 농도가 검출 한계 미만");
-        }
-
-        return { status, label, isFalseNegative, reasons };
       }
     };
 
     // =========================================================
-    // 2. UI 상태 및 DOM 요소
+    // 2. 상태 및 DOM
     // =========================================================
-    const DEFAULTS = {
-      tb: 2.0,
-      cMax: 60,
-      n: 1,
-      vitC: 0,
-      tempC: 37,
-      tSec: 300, // 5분
-      urineColor: 0.2,
-      bgCorrection: true
-    };
-
+    const DEFAULTS = { tb: 2.0, cMax: 60, n: 1, vitC: 0, tempC: 37, tSec: 300, yellow: 0.2 };
     let state = { ...DEFAULTS };
 
     const el = {
@@ -646,199 +625,218 @@
       n: document.getElementById("param-n"),
       vitC: document.getElementById("param-vitc"),
       time: document.getElementById("param-time"),
-      urine: document.getElementById("param-urine"),
-      bgCorrection: document.getElementById("bgCorrection"),
+      yellow: document.getElementById("param-yellow"),
       resetBtn: document.getElementById("resetBtn"),
-      tempBtns: document.querySelectorAll("#temp-group .radio-btn")
+      sweepParam: document.getElementById("sweepParam"),
+      tempBtns: document.querySelectorAll("#temp-group .radio-btn"),
+      tabBtns: document.querySelectorAll(".tab-btn"),
+      tabPanes: document.querySelectorAll(".tab-pane")
     };
 
     function formatTime(sec) {
       if (sec < 60) return `${Math.round(sec)}초`;
-      if (sec < 3600) {
-        const m = Math.floor(sec / 60);
-        const s = Math.round(sec % 60);
-        return `${m}분 ${s}초`;
-      }
-      const h = (sec / 3600).toFixed(1);
-      return `${h}시간`;
+      if (sec < 3600) return `${Math.floor(sec / 60)}분 ${Math.round(sec % 60)}초`;
+      return `${(sec / 3600).toFixed(1)}시간`;
     }
 
     // =========================================================
-    // 3. Chart.js 초기화 (시간에 따른 흡광도 곡선)
+    // 3. Chart.js (탭 2 & 탭 3)
     // =========================================================
-    const timeCtx = document.getElementById("timeChart").getContext("2d");
-    const timePointsSec = [10, 20, 30, 60, 120, 180, 300, 600, 900, 1800, 3600, 7200, 14400, 21600];
-    const timeLabels = timePointsSec.map(s => formatTime(s));
-
-    const timeChart = new Chart(timeCtx, {
+    const paramChart = new Chart(document.getElementById("paramChart").getContext("2d"), {
       type: "line",
       data: {
-        labels: timeLabels,
+        labels: [],
         datasets: [
           {
-            label: "유효 흡광도 (A)",
+            label: "보정 흡광도 (A_corr)",
             data: [],
-            borderColor: "#db2777",
-            backgroundColor: "rgba(219, 39, 119, 0.12)",
-            fill: true,
-            tension: 0.3,
-            pointRadius: 3
+            borderColor: "#2563eb",
+            backgroundColor: "rgba(37, 99, 235, 0.1)",
+            fill: false,
+            tension: 0.25
           },
           {
-            label: "양성 기준선 (0.14)",
-            data: timePointsSec.map(() => MODEL.A_THRESHOLD_POS),
+            label: "양성 기준선 (A = 0.301, 21.7 µM)",
+            data: [],
             borderColor: "#dc2626",
             borderDash: [6, 4],
-            pointRadius: 0,
-            borderWidth: 1.5
+            backgroundColor: "rgba(239, 68, 68, 0.12)",
+            fill: "origin",
+            pointRadius: 0
           }
         ]
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        scales: {
-          y: { min: 0, max: 0.9, title: { display: true, text: "흡광도 (A)" } },
-          x: { title: { display: true, text: "경과 시간 (t)" } }
-        },
-        plugins: {
-          legend: { position: "top", labels: { boxWidth: 12, font: { size: 11 } } }
-        }
+        scales: { y: { min: 0, max: 0.9, title: { display: true, text: "흡광도 (A_corr)" } } }
+      }
+    });
+
+    const timePoints = [10, 20, 40, 60, 120, 180, 300, 600, 900, 1800, 3600, 7200, 14400, 21600];
+    const timeChart = new Chart(document.getElementById("timeChart").getContext("2d"), {
+      type: "line",
+      data: {
+        labels: timePoints.map(formatTime),
+        datasets: [
+          { label: "37°C 흡광도", data: [], borderColor: "#db2777", tension: 0.25 },
+          { label: "25°C 흡광도", data: [], borderColor: "#2563eb", tension: 0.25 },
+          {
+            label: "37°C 최대치 90% 이상 구간",
+            data: [],
+            borderColor: "rgba(219, 39, 119, 0.2)",
+            backgroundColor: "rgba(219, 39, 119, 0.15)",
+            fill: "origin",
+            pointRadius: 0
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: { y: { min: 0, max: 0.9, title: { display: true, text: "흡광도 (A_corr)" } } }
       }
     });
 
     // =========================================================
-    // 4. HTML5 Canvas 히트맵 (t_b vs VitC)
+    // 4. HTML5 Canvas 히트맵 (탭 4)
     // =========================================================
     function drawHeatmap() {
       const canvas = document.getElementById("heatmapCanvas");
       const ctx = canvas.getContext("2d");
-      const w = canvas.width;
-      const h = canvas.height;
-      const padL = 42, padB = 28, padT = 10, padR = 10;
-      const plotW = w - padL - padR;
-      const plotH = h - padT - padB;
-
+      const w = canvas.width, h = canvas.height;
+      const padL = 55, padB = 34, padT = 14, padR = 14;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
       ctx.clearRect(0, 0, w, h);
 
-      const cols = 40;
-      const rows = 30;
-      const cellW = plotW / cols;
-      const cellH = plotH / rows;
+      const cols = 45, rows = 35;
+      const cw = plotW / cols, ch = plotH / rows;
 
       for (let i = 0; i < cols; i++) {
-        const tbVal = 0.5 + (i / (cols - 1)) * 5.5; // 0.5 ~ 6h
+        const tbVal = 0.5 + (i / (cols - 1)) * 5.5;
         for (let j = 0; j < rows; j++) {
-          const vitCVal = (1 - j / (rows - 1)) * 200; // 200 ~ 0 mg/dL
-          const p = { ...state, tb: tbVal, vitC: vitCVal };
-          const res = MODEL.calcAbsorbance(p);
-          const ev = MODEL.evaluate(p, res);
-
-          if (ev.status === "pos") ctx.fillStyle = "#db2777";
-          else if (ev.isFalseNegative) ctx.fillStyle = "#ef4444";
-          else if (ev.status === "border") ctx.fillStyle = "#f59e0b";
-          else ctx.fillStyle = "#e2e8f0";
-
-          ctx.fillRect(padL + i * cellW, padT + j * cellH, cellW + 0.6, cellH + 0.6);
+          const vitVal = (1 - j / (rows - 1)) * 200;
+          const res = MODEL.calc({ ...state, tb: tbVal, vitC: vitVal });
+          ctx.fillStyle = res.isPos ? "#db2777" : "#f87171";
+          ctx.fillRect(padL + i * cw, padT + j * ch, cw + 0.7, ch + 0.7);
         }
       }
 
-      // 축 라벨
-      ctx.fillStyle = "#475569";
-      ctx.font = "11px sans-serif";
+      ctx.fillStyle = "#334155";
+      ctx.font = "12px sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("방광 체류 시간 t_b (0.5 ~ 6시간)", padL + plotW / 2, h - 6);
-
+      ctx.fillText("방광 체류 시간 t_b (0.5 ~ 6.0 시간)", padL + plotW / 2, h - 8);
       ctx.save();
-      ctx.translate(12, padT + plotH / 2);
+      ctx.translate(16, padT + plotH / 2);
       ctx.rotate(-Math.PI / 2);
       ctx.fillText("비타민 C (0 ~ 200 mg/dL)", 0, 0);
       ctx.restore();
 
-      // 현재 위치 십자(+) 표시
-      const curX = padL + ((state.tb - 0.5) / 5.5) * plotW;
-      const curY = padT + (1 - state.vitC / 200) * plotH;
+      const cx = padL + ((state.tb - 0.5) / 5.5) * plotW;
+      const cy = padT + (1 - state.vitC / 200) * plotH;
       ctx.strokeStyle = "#0f172a";
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 2.5;
       ctx.beginPath();
-      ctx.moveTo(curX - 7, curY);
-      ctx.lineTo(curX + 7, curY);
-      ctx.moveTo(curX, curY - 7);
-      ctx.lineTo(curX, curY + 7);
+      ctx.moveTo(cx - 8, cy); ctx.lineTo(cx + 8, cy);
+      ctx.moveTo(cx, cy - 8); ctx.lineTo(cx, cy + 8);
       ctx.stroke();
     }
 
     // =========================================================
-    // 5. 전체 업데이트 루프
+    // 5. 전체 업데이트
     // =========================================================
     function updateAll() {
-      // 라벨 업데이트
       document.getElementById("val-tb").textContent = `${state.tb.toFixed(1)} 시간`;
       document.getElementById("val-cmax").textContent = `${state.cMax} µM`;
       document.getElementById("val-n").textContent = `${state.n} 회 (${state.n * 30} mL)`;
       document.getElementById("val-vitc").textContent = `${state.vitC} mg/dL`;
       document.getElementById("val-temp").textContent = `${state.tempC} °C`;
       document.getElementById("val-time").textContent = formatTime(state.tSec);
-      document.getElementById("val-urine").textContent = state.urineColor.toFixed(2);
+      document.getElementById("val-yellow").textContent = state.yellow.toFixed(2);
 
-      // 모델 계산
-      const res = MODEL.calcAbsorbance(state);
-      const ev = MODEL.evaluate(state, res);
+      const res = MODEL.calc(state);
 
-      // 수치 카드
-      document.getElementById("m-cgen").textContent = `${res.cGen.toFixed(1)} µM`;
-      document.getElementById("m-cdil").textContent = `${res.cDil.toFixed(1)} µM`;
-      document.getElementById("m-ceff").textContent = `${res.cEff.toFixed(1)} µM`;
-      document.getElementById("m-abs").textContent = res.aEvaluated.toFixed(3);
-
-      // 판정 배지
-      const badge = document.getElementById("statusBadge");
-      badge.textContent = ev.label;
-      badge.className = "status-badge " + (ev.status === "pos" ? "status-pos" : ev.status === "border" ? "status-border" : "status-neg");
-
-      // 위음성 경고
-      const fnAlert = document.getElementById("fnAlert");
-      if (ev.isFalseNegative) {
-        fnAlert.classList.add("visible");
-        document.getElementById("fnReason").textContent = ev.reasons.join(", ");
-      } else {
-        fnAlert.classList.remove("visible");
-      }
-
-      // 비색 패드 색상 계산 (노란 소변 바탕 + 마젠타 Griess 발색)
-      const pinkIntensity = Math.min(res.aChem / 0.65, 1);
-      const yellowIntensity = state.urineColor;
-      const r = Math.round(252 - 30 * pinkIntensity - 5 * yellowIntensity);
-      const g = Math.round(248 - 190 * pinkIntensity - 45 * yellowIntensity);
-      const b = Math.round(235 - 110 * pinkIntensity - 140 * yellowIntensity * (1 - pinkIntensity));
-      const pad = document.getElementById("diaperPad");
-      pad.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
-      pad.style.color = pinkIntensity > 0.55 ? "#ffffff" : "#0f172a";
-
-      // 시간 그래프 업데이트
-      timeChart.data.datasets[0].data = timePointsSec.map(t => {
-        return MODEL.calcAbsorbance({ ...state, tSec: t }).aEvaluated;
+      // SVG 실시간 연동
+      ["svg-diaper-react", "svg-zoom-react", "svg-phone-react"].forEach(id => {
+        document.getElementById(id).setAttribute("fill", res.rgbReact);
       });
+      ["svg-diaper-ref", "svg-zoom-ref", "svg-phone-ref"].forEach(id => {
+        document.getElementById(id).setAttribute("fill", res.rgbRef);
+      });
+      document.getElementById("svg-phone-abs").textContent = `흡광도 A_corr: ${res.aCorr.toFixed(3)}`;
+      document.getElementById("svg-phone-conc").textContent = `추정 농도: ${res.cEst.toFixed(1)} µM`;
+
+      const pBg = document.getElementById("svg-phone-badge-bg");
+      const pTxt = document.getElementById("svg-phone-badge-txt");
+      const pSub = document.getElementById("svg-phone-sub-txt");
+      if (res.isPos) {
+        pBg.setAttribute("fill", "#fef2f2"); pBg.setAttribute("stroke", "#fecaca");
+        pTxt.setAttribute("fill", "#dc2626"); pSub.setAttribute("fill", "#dc2626");
+        pTxt.textContent = "양성 (감염 의심)";
+        pSub.textContent = "병원 방문 권장";
+      } else {
+        pBg.setAttribute("fill", "#fffbeb"); pBg.setAttribute("stroke", "#fde68a");
+        pTxt.setAttribute("fill", "#b45309"); pSub.setAttribute("fill", "#b45309");
+        pTxt.textContent = "음성";
+        pSub.textContent = "위음성 가능성 고려 필요";
+      }
+      document.getElementById("svg-flow-status").textContent =
+        `현재 상태: 방광 체류 ${state.tb.toFixed(1)}시간 | 배뇨 ${state.n}회(${state.n * 30} mL) | 경과 ${formatTime(state.tSec)}`;
+
+      // 수치 및 배지
+      document.getElementById("m-aobs").textContent = res.aObs.toFixed(3);
+      document.getElementById("m-acorr").textContent = res.aCorr.toFixed(3);
+      document.getElementById("m-ceff").textContent = `${res.cEff.toFixed(1)} µM`;
+      document.getElementById("m-cest").textContent = `${res.cEst.toFixed(1)} µM`;
+
+      const badge = document.getElementById("mainStatusBadge");
+      badge.className = "status-badge " + (res.isPos ? "status-pos" : "status-neg");
+      badge.textContent = res.isPos
+        ? "양성 (감염 의심, 병원 방문 권장)"
+        : "음성 (위음성 가능성 고려 필요)";
+
+      // 탭 2: Parameter 영향 분석
+      const sweep = el.sweepParam.value;
+      const configs = {
+        tb: { vals: [0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 6], lbl: v => `${v}h` },
+        cMax: { vals: [0, 15, 30, 45, 60, 75, 90, 100], lbl: v => `${v}µM` },
+        n: { vals: [1, 2, 3], lbl: v => `${v}회` },
+        vitC: { vals: [0, 25, 50, 75, 100, 150, 200], lbl: v => `${v}mg/dL` },
+        yellow: { vals: [0, 0.2, 0.4, 0.6, 0.8, 1.0], lbl: v => `${v}` }
+      }[sweep];
+      paramChart.data.labels = configs.vals.map(configs.lbl);
+      paramChart.data.datasets[0].data = configs.vals.map(v => MODEL.calc({ ...state, [sweep]: v }).aCorr);
+      paramChart.data.datasets[1].data = configs.vals.map(() => MODEL.A_REF);
+      paramChart.update("none");
+
+      // 탭 3: 판독 가능 시간
+      const d37 = timePoints.map(t => MODEL.calc({ ...state, tempC: 37, tSec: t }).aCorr);
+      const d25 = timePoints.map(t => MODEL.calc({ ...state, tempC: 25, tSec: t }).aCorr);
+      const max37 = Math.max(...d37);
+      timeChart.data.datasets[0].data = d37;
+      timeChart.data.datasets[1].data = d25;
+      timeChart.data.datasets[2].data = d37.map(v => (v >= max37 * 0.9 && max37 > 0 ? v : null));
       timeChart.update("none");
 
-      // 히트맵 업데이트
+      // 탭 4: 위음성 지도
       drawHeatmap();
+
+      // 탭 5: 전략 요약
+      document.getElementById("strategySummary").innerHTML =
+        `현재 추정 농도는 <strong>${res.cEst.toFixed(1)} µM</strong>이며, 판정은 <strong>${res.isPos ? "양성" : "음성"}</strong>입니다.` +
+        (!res.isPos && res.cGen >= 21.7
+          ? " (실제 방광 내 생성 농도는 양성 기준 이상이나 희석·간섭·시간 요인으로 위음성이 발생했습니다.)"
+          : "");
     }
 
-    // 이벤트 바인딩
+    // 이벤트
     el.tb.addEventListener("input", e => { state.tb = parseFloat(e.target.value); updateAll(); });
     el.cMax.addEventListener("input", e => { state.cMax = parseInt(e.target.value, 10); updateAll(); });
     el.n.addEventListener("input", e => { state.n = parseInt(e.target.value, 10); updateAll(); });
     el.vitC.addEventListener("input", e => { state.vitC = parseInt(e.target.value, 10); updateAll(); });
-    el.urine.addEventListener("input", e => { state.urineColor = parseFloat(e.target.value); updateAll(); });
-    el.time.addEventListener("input", e => {
-      state.tSec = Math.pow(10, parseFloat(e.target.value));
-      updateAll();
-    });
-    el.bgCorrection.addEventListener("change", e => {
-      state.bgCorrection = e.target.checked;
-      updateAll();
-    });
+    el.yellow.addEventListener("input", e => { state.yellow = parseFloat(e.target.value); updateAll(); });
+    el.time.addEventListener("input", e => { state.tSec = Math.pow(10, parseFloat(e.target.value)); updateAll(); });
+    el.sweepParam.addEventListener("change", updateAll);
 
     el.tempBtns.forEach(btn => {
       btn.addEventListener("click", () => {
@@ -849,20 +847,27 @@
       });
     });
 
+    el.tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        el.tabBtns.forEach(b => b.classList.remove("active"));
+        el.tabPanes.forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
     el.resetBtn.addEventListener("click", () => {
       state = { ...DEFAULTS };
       el.tb.value = state.tb;
       el.cMax.value = state.cMax;
       el.n.value = state.n;
       el.vitC.value = state.vitC;
-      el.urine.value = state.urineColor;
+      el.yellow.value = state.yellow;
       el.time.value = Math.log10(state.tSec);
-      el.bgCorrection.checked = state.bgCorrection;
       el.tempBtns.forEach(b => b.classList.toggle("active", parseInt(b.dataset.temp, 10) === state.tempC));
       updateAll();
     });
 
-    // 초기 렌더링
     updateAll();
   </script>
 </body>
